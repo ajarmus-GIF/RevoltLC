@@ -322,10 +322,12 @@ const positions = ['Attack', 'Midfield', 'Defense', 'LSM', 'FOGO', 'Goalie'];
             <div class="field">
               <label for="p-first" class="label label--dim">First name</label>
               <input id="p-first" name="playerFirst" type="text" autocomplete="given-name" required />
+              <p class="err" data-for="p-first" hidden>Enter the player's first name.</p>
             </div>
             <div class="field">
               <label for="p-last" class="label label--dim">Last name</label>
               <input id="p-last" name="playerLast" type="text" autocomplete="family-name" required />
+              <p class="err" data-for="p-last" hidden>Enter the player's last name.</p>
             </div>
             <div class="field">
               <label for="p-dob" class="label label--dim">Date of birth</label>
@@ -376,6 +378,7 @@ const positions = ['Attack', 'Midfield', 'Defense', 'LSM', 'FOGO', 'Goalie'];
             <div class="field">
               <label for="g-name" class="label label--dim">Full name</label>
               <input id="g-name" name="guardianName" type="text" autocomplete="name" required />
+              <p class="err" data-for="g-name" hidden>Enter the parent or guardian's name.</p>
             </div>
             <div class="field">
               <label for="g-rel" class="label label--dim">Relationship to player</label>
@@ -1339,7 +1342,12 @@ const positions = ['Attack', 'Midfield', 'Defense', 'LSM', 'FOGO', 'Goalie'];
 
     // Every check runs before the early return so the parent sees all of
     // what's missing at once, rather than one message per attempt.
+    const filled = (id: string) =>
+      (form.querySelector<HTMLInputElement>(`#${id}`)?.value ?? '').trim() !== '';
     const results = [
+      check('p-first', filled('p-first')),
+      check('p-last', filled('p-last')),
+      check('g-name', filled('g-name')),
       check('g-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email?.value ?? '')),
       check('g-phone', (phone?.value ?? '').replace(/\D/g, '').length >= 10),
     ];

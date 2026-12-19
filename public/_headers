@@ -6,3 +6,12 @@
 # images.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Basic hardening for every page. Stops other sites from framing the
+# registration/payment page (clickjacking), stops browsers from guessing
+# file types, and keeps full URLs (with ?program= etc.) out of referrers.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
